@@ -2,25 +2,53 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #222222;
+
+  --ecogreen: #4fb7b3;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  --color-eco-green: var(--ecogreen);
 }
 
-@media (prefers-color-scheme: dark) {
+/* darkmode */
+/* @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
   }
-}
+} */
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.container {
+  @apply px-40 py-20;
+}
+
+.glass-effect {
+  @apply border border-white/20 bg-white/10 backdrop-blur-md hover:border-white/60;
+}
+
+.gradient-bg {
+  @apply relative overflow-hidden bg-gradient-to-br from-[#0f766e] via-[#14b8a6] to-[#5eead4];
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
 }
